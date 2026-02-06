@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s 💘</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #fff0f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .card {
+    background: white;
+    width: 90%;
+    max-width: 360px;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative;
+  }
+
+  img {
+    width: 120px;
+    margin-bottom: 10px;
+    transition: transform 0.4s;
+  }
+
+  h1 {
+    color: #e75480;
+    font-size: 22px;
+    margin: 10px 0;
+  }
+
+  #question {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 80px;
+  }
+
+  button {
+    width: 120px;
+    height: 45px;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    position: absolute;
+  }
+
+  #yes {
+    background: #ff5c8a;
+    color: white;
+    left: 20px;
+  }
+
+  #no {
+    background: #ccc;
+    right: 20px;
+  }
+
+  .heart {
+    position: fixed;
+    font-size: 20px;
+    animation: floatUp 2s linear forwards;
+  }
+
+  @keyframes floatUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-120px); }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <img id="pic" src="woodstock.png">
+
+  <h1>Happy Valentine’s, Yna 💖</h1>
+  <p id="question">Will you be my Valentine?</p>
+
+  <div class="buttons">
+    <button id="yes">Yes 💘</button>
+    <button id="no">No 🙃</button>
+  </div>
+
+  <p style="margin-top:20px;">From: Cai</p>
+</div>
+
+<!-- 🔊 POP SOUND -->
+<audio id="popSound" src="pop.mp3" preload="auto"></audio>
+
+<script>
+  let noCount = 0;
+
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const pic = document.getElementById("pic");
+  const question = document.getElementById("question");
+  const pop = document.getElementById("popSound");
+
+  function playPop() {
+    pop.currentTime = 0;
+    pop.play();
+  }
+
+  noBtn.addEventListener("click", () => {
+    playPop();
+    noCount++;
+
+    if (noCount < 25) {
+      noBtn.style.left = Math.random() * 200 + "px";
+      noBtn.style.top = Math.random() * 40 + "px";
+    } else {
+      noBtn.textContent = "Yes 💘";
+      noBtn.style.background = "#ff5c8a";
+      noBtn.style.color = "white";
+      noBtn.onclick = yesBtn.onclick;
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    playPop();
+    pic.src = "snoopy.png";
+    pic.style.transform = "scale(1.2)";
+    question.innerHTML = "See you on Feb 14 😛";
+
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💗";
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.bottom = "0px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 2000);
+    }
+  });
+</script>
+
+</body>
+</html>
